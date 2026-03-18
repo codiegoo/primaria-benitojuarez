@@ -1,8 +1,13 @@
-import type { NextConfig } from "next";
+const isDev = process.env.NODE_ENV === "development";
 
-const nextConfig: NextConfig = {
-  /* config options here */
-  reactCompiler: true,
+const withPWA = require("next-pwa")({
+  dest: "public",
+  disable: isDev, // ✅ desactiva PWA en dev
+});
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  reactStrictMode: true,
 };
 
-export default nextConfig;
+module.exports = withPWA(nextConfig);
